@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kisi-Kisi Soal Informatika - Kelas XII MA Assalafiyyah Mlangi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Merriweather', 'Arial', sans-serif;
+            background: #f0f7f0;
+            color: #1a2e1a;
+            padding: 30px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px rgba(0, 40, 0, 0.1);
+            overflow: hidden;
+            padding: 20px 25px 40px 25px;
+            border: 1px solid #c8e0c8;
+        }
+
+        /* header madrasah */
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c7a2c;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, #fef9e6, #ffffff);
+            border-radius: 0 0 40px 40px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: #1e4a1e;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .header h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #2d6a2d;
+            margin-top: 6px;
+        }
+
+        .header .meta {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            background: #e9f5e9;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+            color: #145214;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            text-align: center;
+            background: #eef3ee;
+            padding: 10px;
+            border-radius: 28px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* filter / navigasi cepat */
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            background: #ecf7ec;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1f5a1f;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn:hover {
+            background: #c3e0c3;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #2c7a2c;
+            color: white;
+            box-shadow: 0 4px 8px rgba(44,122,44,0.2);
+        }
+
+        /* tabel kisi-kisi */
+        .kisi-table {
+            overflow-x: auto;
+            margin-bottom: 42px;
+            border-radius: 20px;
+            border: 1px solid #d4e2d4;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 700px;
+        }
+
+        th {
+            background: #2c5e2c;
+            color: white;
+            padding: 14px 8px;
+            font-weight: 600;
+            text-align: center;
+            border-right: 1px solid #468246;
+        }
+
+        td {
+            border: 1px solid #d0e0d0;
+            padding: 10px 8px;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafefa;
+        }
+
+        .materi-badge {
+            font-weight: 600;
+            background: #e0f0e0;
+            border-radius: 20px;
+            padding: 2px 10px;
+            display: inline-block;
+            font-size: 0.75rem;
+        }
+
+        .jawaban-td {
+            font-weight: bold;
+            color: #1b4d1b;
+            background: #f4fff0;
+            text-align: center;
+        }
+
+        /*  area kunci jawaban rapi */
+        .key-answer-panel {
+            background: #f9fff6;
+            border-radius: 24px;
+            padding: 18px 20px;
+            margin-top: 20px;
+            border-left: 8px solid #2c7a2c;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+        }
+
+        .key-answer-panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+            color: #1f4f1f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 10px 15px;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        .answer-item {
+            background: white;
+            padding: 6px 8px;
+            border-radius: 24px;
+            border: 1px solid #bdd8bd;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .answer-item span {
+            font-weight: 700;
+            color: #1f6e1f;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #5a785a;
+            border-top: 1px solid #d4e6d4;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            th, td {
+                font-size: 0.75rem;
+                padding: 8px 4px;
+            }
+            .answer-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📘 KISI-KISI SOAL INFORMATIKA</h1>
+        <h2>Kelas XII – MA Assalafiyyah Mlangi</h2>
+        <div class="meta">Tahun Ajaran 2025/2026 | Berpikir Komputasional, Pemecahan Masalah & Algoritma Pemrograman</div>
+        <div class="meta" style="margin-top: 6px;">✅ 40 Soal Pilihan Ganda + Kunci Jawaban</div>
+    </div>
+
+    <div class="subtitle">
+        🧠 Materi: Dekomposisi | Abstraksi | Pengenalan Pola | Algoritma | Flowchart | Pseudocode | Struktur Kontrol | Pemrograman Dasar
+    </div>
+
+    <!-- Tombol filter cepat berdasarkan materi (optional) -->
+    <div class="nav-links">
+        <button class="nav-btn" data-filter="all">📌 Semua Soal</button>
+        <button class="nav-btn" data-filter="berpikir komputasional">🧩 Berpikir Komputasional</button>
+        <button class="nav-btn" data-filter="algoritma">⚙️ Algoritma & Struktur</button>
+        <button class="nav-btn" data-filter="pemrograman">💻 Pemrograman / Pseudocode</button>
+        <button class="nav-btn" data-filter="pola">🔍 Pola & Logika</button>
+    </div>
+
+    <!-- KISI-KISI SOAL LENGKAP + JAWABAN -->
+    <div class="kisi-table" id="kisiTable">
+        <table id="soalTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Materi Pokok</th>
+                    <th>Indikator Soal / Butir Soal (Ringkasan)</th>
+                    <th>Kunci Jawaban</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- data akan diisi javascript agar mudah pengelolaan dan filter -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Panel khusus kunci jawaban kompak -->
+    <div class="key-answer-panel" id="keyPanel">
+        <h3>🔑 KUNCI JAWABAN LENGKAP (1–40)</h3>
+        <div class="answer-grid" id="answerGrid">
+            <!-- dinamis dari js -->
+        </div>
+    </div>
+    <footer>
+        📍 Madrasah Aliyah Assalafiyyah Mlangi - Yogyakarta | Kisi-kisi berdasarkan CP 2025 | Disediakan untuk asesmen akhir semester ganjil
+    </footer>
+</div>
+
+<script>
+    // Data soal lengkap (no, materi, teks indikator/ringkasan soal, jawaban)
+    const soalData = [
+        { no: 1, materi: "berpikir komputasional", indikator: "Bukan fondasi berpikir komputasional (dekomposisi, pola, abstraksi, algoritma).", jawaban: "e" },
+        { no: 2, materi: "berpikir komputasional", indikator: "Memecah masalah besar menjadi sub-masalah kecil disebut ...", jawaban: "c" },
+        { no: 3, materi: "berpikir komputasional", indikator: "Proses menyederhanakan informasi kompleks dengan mengambil info relevan disebut ...", jawaban: "b" },
+        { no: 4, materi: "pola", indikator: "Pola bilangan: 2,4,8,16,... angka selanjutnya?", jawaban: "b" },
+        { no: 5, materi: "pemecahan masalah", indikator: "Langkah pertama dalam pemecahan masalah?", jawaban: "c" },
+        { no: 6, materi: "algoritma", indikator: "Sifat algoritma yang benar (jelas, logis, berhenti).", jawaban: "c" },
+        { no: 7, materi: "algoritma", indikator: "Notasi algoritma menggunakan bahasa sehari-hari terstruktur disebut ...", jawaban: "a" },
+        { no: 8, materi: "algoritma", indikator: "Simbol flowchart untuk proses perhitungan/pengolahan data?", jawaban: "c" },
+        { no: 9, materi: "algoritma", indikator: "Perintah untuk mengulang suatu proses disebut ...", jawaban: "c" },
+        { no: 10, materi: "pemrograman", indikator: "Struktur if-else merupakan struktur kontrol ...", jawaban: "b" },
+        { no: 11, materi: "pemrograman", indikator: "Pseudocode: input x, if x>0 output Positif else Negatif. x=-5, output?", jawaban: "b" },
+        { no: 12, materi: "algoritma", indikator: "Ciri algoritma yang baik adalah ...", jawaban: "c" },
+        { no: 13, materi: "berpikir komputasional", indikator: "Dekomposisi masalah 'aplikasi penjualan' contoh bagiannya?", jawaban: "a" },
+        { no: 14, materi: "pola", indikator: "Deret: 3,6,9,12,... pola yang tepat?", jawaban: "b" },
+        { no: 15, materi: "berpikir komputasional", indikator: "Contoh penerapan berpikir komputasional sehari-hari?", jawaban: "a" },
+        { no: 16, materi: "algoritma", indikator: "Yang termasuk perulangan (looping) yaitu ...", jawaban: "b" },
+        { no: 17, materi: "pemecahan masalah", indikator: "Langkah setelah algoritma selesai dibuat?", jawaban: "b" },
+        { no: 18, materi: "algoritma", indikator: "Simbol belah ketupat pada flowchart menyatakan ...", jawaban: "d" },
+        { no: 19, materi: "berpikir komputasional", indikator: "Bukan karakteristik berpikir komputasional?", jawaban: "c" },
+        { no: 20, materi: "pemrograman", indikator: "Dalam pemrograman, variabel adalah ...", jawaban: "a" },
+        { no: 21, materi: "berpikir komputasional", indikator: "Mencari rata-rata 10 bilangan, langkah pertama dekomposisi?", jawaban: "b" },
+        { no: 22, materi: "algoritma", indikator: "Algoritma memilih satu kemungkinan disebut struktur ...", jawaban: "b" },
+        { no: 23, materi: "algoritma", indikator: "Flowchart menampilkan 1 sampai 5 pakai perulangan yang benar?", jawaban: "a" },
+        { no: 24, materi: "berpikir komputasional", indikator: "Abstraksi pada aplikasi peta, informasi yang dibuang?", jawaban: "b" },
+        { no: 25, materi: "pemrograman", indikator: "Input a=4,b=6; c=a+b if c>10 print Besar else Kecil. Output?", jawaban: "b" },
+        { no: 26, materi: "algoritma", indikator: "Perulangan while berjalan selama kondisi ...", jawaban: "b" },
+        { no: 27, materi: "berpikir komputasional", indikator: "Menemukan kesamaan dalam beberapa masalah disebut ...", jawaban: "c" },
+        { no: 28, materi: "algoritma", indikator: "Contoh struktur sequence dalam algoritma?", jawaban: "c" },
+        { no: 29, materi: "berpikir komputasional", indikator: "Tujuan utama berpikir komputasional?", jawaban: "b" },
+        { no: 30, materi: "algoritma", indikator: "Menukar dua nilai variabel A dan B dengan bantu C, urutan benar?", jawaban: "b" },
+        { no: 31, materi: "algoritma", indikator: "Pencarian tercepat untuk data terurut?", jawaban: "c" },
+        { no: 32, materi: "pemrograman", indikator: "Input n=5, sum=0 for i=1 to n sum=sum+i, output?", jawaban: "d" },
+        { no: 33, materi: "berpikir komputasional", indikator: "Contoh pengenalan pola adalah ...", jawaban: "b" },
+        { no: 34, materi: "algoritma", indikator: "Simbol jajaran genjang dalam flowchart menyatakan ...", jawaban: "c" },
+        { no: 35, materi: "pemrograman", indikator: "Algoritma tepat menentukan ganjil genap?", jawaban: "a" },
+        { no: 36, materi: "pemrograman", indikator: "Array dalam pemrograman digunakan untuk menyimpan ...", jawaban: "b" },
+        { no: 37, materi: "pemrograman", indikator: "Pseudocode while a<=3 print a, a=a+1 (a=1). Output?", jawaban: "a" },
+        { no: 38, materi: "algoritma", indikator: "Masalah rute terpendek rumah ke sekolah pendekatan algoritma?", jawaban: "a" },
+        { no: 39, materi: "berpikir komputasional", indikator: "Manfaat berpikir komputasional bagi siswa?", jawaban: "b" },
+        { no: 40, materi: "pemecahan masalah", indikator: "Langkah terakhir pemecahan masalah dengan berpikir komputasional?", jawaban: "b" }
+    ];
+
+    // pemetaan jawaban huruf ke keterangan opsional (tampilkan saja huruf)
+    function renderTable(dataFilter = "all") {
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        let filtered = [...soalData];
+        if (dataFilter !== "all") {
+            filtered = soalData.filter(item => item.materi.toLowerCase().includes(dataFilter));
+        }
+        filtered.forEach(item => {
+            const row = tbody.insertRow();
+            // No
+            const cellNo = row.insertCell(0);
+            cellNo.innerText = item.no;
+            cellNo.style.textAlign = "center";
+            cellNo.style.fontWeight = "bold";
+            // Materi
+            const cellMateri = row.insertCell(1);
+            let materiDisplay = "";
+            if (item.materi.includes("berpikir")) materiDisplay = "Berpikir Komputasional";
+            else if (item.materi.includes("algoritma")) materiDisplay = "Algoritma & Flowchart";
+            else if (item.materi.includes("pemrograman")) materiDisplay = "Pemrograman / Pseudocode";
+            else if (item.materi.includes("pola")) materiDisplay = "Pengenalan Pola";
+            else if (item.materi.includes("pemecahan")) materiDisplay = "Pemecahan Masalah";
+            else materiDisplay = item.materi.charAt(0).toUpperCase() + item.materi.slice(1);
+            cellMateri.innerHTML = `<span class="materi-badge">${materiDisplay}</span>`;
+            // Indikator / butir soal
+            const cellIndikator = row.insertCell(2);
+            cellIndikator.innerText = item.indikator;
+            // Jawaban
+            const cellJawab = row.insertCell(3);
+            cellJawab.innerText = item.jawaban.toUpperCase();
+            cellJawab.className = "jawaban-td";
+            cellJawab.style.textAlign = "center";
+            cellJawab.style.fontWeight = "bold";
+        });
+        // update juga kunci jawaban grid
+        renderAnswerGrid(filtered);
+    }
+
+    function renderAnswerGrid(filteredData) {
+        const gridContainer = document.getElementById("answerGrid");
+        if (!gridContainer) return;
+        // jika filter all atau sebagian, tampilkan sesuai urutan no asli dari filtered (berdasarkan no)
+        const sorted = [...filteredData].sort((a,b) => a.no - b.no);
+        gridContainer.innerHTML = "";
+        sorted.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "answer-item";
+            div.innerHTML = `<strong>${item.no}.</strong> <span>${item.jawaban.toUpperCase()}</span>`;
+            gridContainer.appendChild(div);
+        });
+        if(sorted.length === 0) {
+            gridContainer.innerHTML = "<div style='grid-column:1/-1; text-align:center;'>⚠️ Tidak ada soal dengan filter ini</div>";
+        }
+    }
+
+    // fungsi filter + maintain tombol aktif
+    let currentFilter = "all";
+    function setFilter(filterVal) {
+        currentFilter = filterVal;
+        renderTable(currentFilter);
+        // update active style tombol
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            const btnFilter = btn.getAttribute("data-filter");
+            if ((filterVal === "all" && btnFilter === "all") || (btnFilter === filterVal)) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+    }
+
+    // event listener untuk tombol
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+            setFilter(filter);
+        });
+    });
+
+    // initial load
+    renderTable("all");
+    setFilter("all");
+
+    // optional: pastikan semua style kunci jawaban dan tabel interaktif
+    // tambahkan fungsi untuk menampilkan total soal di footer kecil (opsional)
+    const addTotalInfo = () => {
+        const footerText = document.querySelector("footer");
+        const totalSpan = document.createElement("span");
+        totalSpan.style.display = "block";
+        totalSpan.style.marginTop = "8px";
+        totalSpan.style.fontSize = "0.8rem";
+        totalSpan.innerText = `📋 Total 40 soal pilihan ganda | Kisi-kisi berdasarkan materi Berpikir Komputasional & Algoritma Pemrograman.`;
+        if(!document.querySelector(".footer-info")) {
+            totalSpan.classList.add("footer-info");
+            footerText.appendChild(totalSpan);
+        }
+    };
+    addTotalInfo();
+</script>
+</body>
+</html>

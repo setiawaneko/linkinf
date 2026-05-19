@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kisi-Kisi Soal Pemrograman Web - MA Assalafiyyah Mlangi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, sans-serif;
+            background: #f0f7f0;
+            color: #1e2a1f;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 32, 0, 0.2);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 1.9rem;
+            color: #1f4f2b;
+            border-left: 8px solid #2e7d32;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .subhead {
+            color: #2c5e2f;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            border-bottom: 2px dashed #b9e0b0;
+            padding-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            background: #eef5e9;
+            padding: 0.8rem 1.2rem;
+            border-radius: 2rem;
+        }
+        .badge {
+            background: #2b5e2f;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: inset 0 -1px 0 rgba(0,0,0,0.1);
+        }
+        .badge-light {
+            background: #d9e8d4;
+            color: #1c4d1f;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        th {
+            background: #2c6e2f;
+            color: white;
+            padding: 12px 8px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #3e893e;
+        }
+        td {
+            border: 1px solid #cfe3ca;
+            padding: 9px 6px;
+            vertical-align: top;
+            background-color: #fefef7;
+        }
+        tr:nth-child(even) td {
+            background-color: #f8fcf5;
+        }
+        .tag-col {
+            font-family: 'Courier New', 'Fira Code', monospace;
+            font-weight: 600;
+            background: #f3f9ef;
+            color: #1a4b1a;
+        }
+        .topik-badge {
+            display: inline-block;
+            background: #d4e2cf;
+            border-radius: 20px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #1c4e1f;
+            margin-right: 0.4rem;
+        }
+        .footer-note {
+            margin-top: 2rem;
+            background: #eef3ea;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            font-size: 0.85rem;
+            border-left: 5px solid #39853e;
+        }
+        @media (max-width: 780px) {
+            .container {
+                padding: 1rem;
+            }
+            th, td {
+                font-size: 0.75rem;
+                padding: 6px 3px;
+            }
+            .topik-badge {
+                font-size: 0.6rem;
+                padding: 0.1rem 0.5rem;
+            }
+        }
+        .keterangan {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 1rem 0 1.2rem;
+        }
+        .legend {
+            background: #eef3e8;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+        h3 {
+            margin: 1.5rem 0 0.5rem 0;
+            color: #1f5a28;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌐 Kisi-Kisi Soal Pemrograman Web</h1>
+    <div class="subhead">
+        <span>📌 Kelas XI MA Assalafiyyah Mlangi</span>
+        <span>🧪 Topik: HTML Dasar (Text, Tabel, List, Form, Pre)</span>
+    </div>
+    <div class="badge-container">
+        <span class="badge">📝 &lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;</span>
+        <span class="badge">↩️ &lt;br&gt;, &lt;hr&gt;</span>
+        <span class="badge">📊 Tabel (&lt;th&gt;, &lt;td&gt;, &lt;tr&gt;, colspan, rowspan)</span>
+        <span class="badge">📋 List (&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;)</span>
+        <span class="badge">📝 Form (&lt;form&gt;, &lt;input&gt;, fieldset, legend)</span>
+        <span class="badge">📄 &lt;pre&gt;</span>
+    </div>
+
+    <div class="keterangan">
+        <div class="legend">📋 Total 40 Soal Pilihan Ganda | 💡 Setiap soal menguji minimal satu tag/atribut HTML dari materi yang ditentukan</div>
+    </div>
+
+    <h3>📖 Kisi-Kisi Lengkap (No. Soal 1–40)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Topik Utama</th>
+                <th>Tag / Atribut</th>
+                <th>Sub Materi (Penjelasan)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Paragraf & Heading (1-5) -->
+            <tr><td>1</td><td>Paragraf &amp; Heading</td><td class="tag-col">&lt;p&gt;</td><td>Tag untuk membuat paragraf dalam HTML</td></tr>
+            <tr><td>2</td><td>Heading</td><td class="tag-col">&lt;h1&gt; - &lt;h6&gt;</td><td>Heading level 1 (terbesar) sampai level 6 (terkecil)</td></tr>
+            <tr><td>3</td><td>Heading</td><td class="tag-col">&lt;h6&gt;</td><td>Heading dengan ukuran paling kecil / tingkat paling rendah</td></tr>
+            <tr><td>4</td><td>Line Break</td><td class="tag-col">&lt;br&gt;</td><td>Tag untuk pindah baris baru (break line), self-closing</td></tr>
+            <tr><td>5</td><td>Horizontal Rule</td><td class="tag-col">&lt;hr&gt;</td><td>Tag untuk membuat garis horizontal pemisah konten</td></tr>
+
+            <!-- Tabel dasar (6-12) -->
+            <tr><td>6</td><td>Tabel</td><td class="tag-col">&lt;tr&gt;</td><td>Table Row, digunakan untuk membuat baris dalam tabel</td></tr>
+            <tr><td>7</td><td>Tabel</td><td class="tag-col">&lt;th&gt;</td><td>Table Header, untuk judul kolom (tampil tebal dan tengah)</td></tr>
+            <tr><td>8</td><td>Tabel</td><td class="tag-col">&lt;td&gt;</td><td>Table Data, untuk menampilkan data biasa dalam sel tabel</td></tr>
+            <tr><td>9</td><td>Tabel</td><td class="tag-col">colspan</td><td>Atribut untuk menggabungkan dua atau lebih kolom ke samping</td></tr>
+            <tr><td>10</td><td>Tabel</td><td class="tag-col">rowspan</td><td>Atribut untuk menggabungkan dua atau lebih baris ke bawah (vertikal)</td></tr>
+            <tr><td>11</td><td>Tabel</td><td class="tag-col">colspan="2"</td><td>Jika digunakan pada satu sel, maka sel tersebut akan melebar ke kanan menutupi 2 kolom</td></tr>
+            <tr><td>12</td><td>Tabel</td><td class="tag-col">rowspan="3"</td><td>Menggabungkan 3 baris menjadi satu sel vertikal</td></tr>
+
+            <!-- List (13-17) -->
+            <tr><td>13</td><td>List Tidak Berurutan</td><td class="tag-col">&lt;ul&gt;</td><td>Unordered List, membuat daftar dengan bullet (tidak bernomor)</td></tr>
+            <tr><td>14</td><td>List Berurutan</td><td class="tag-col">&lt;ol&gt;</td><td>Ordered List, membuat daftar dengan nomor atau huruf (berurutan)</td></tr>
+            <tr><td>15</td><td>List Item</td><td class="tag-col">&lt;li&gt;</td><td>List Item, setiap item dalam list harus menggunakan tag ini</td></tr>
+            <tr><td>16</td><td>List Berurutan</td><td class="tag-col">&lt;ol&gt; dan &lt;li&gt;</td><td>Penulisan yang benar: &lt;ol&gt; diikuti &lt;li&gt; untuk setiap item</td></tr>
+            <tr><td>17</td><td>List Tidak Berurutan</td><td class="tag-col">&lt;ul&gt; dan &lt;li&gt;</td><td>Penulisan yang benar: &lt;ul&gt; diikuti &lt;li&gt; untuk setiap item bullet</td></tr>
+
+            <!-- Form & Input (18-28) -->
+            <tr><td>18</td><td>Form</td><td class="tag-col">&lt;form&gt;</td><td>Tag untuk membuat formulir input data dari pengguna</td></tr>
+            <tr><td>19</td><td>Input</td><td class="tag-col">&lt;input&gt;</td><td>Tag untuk membuat berbagai macam kontrol input (teks, tombol, dll)</td></tr>
+            <tr><td>20</td><td>Input Text</td><td class="tag-col">type="text"</td><td>Membuat kotak teks satu baris untuk input teks pendek</td></tr>
+            <tr><td>21</td><td>Input Password</td><td class="tag-col">type="password"</td><td>Menampilkan teks berupa tanda bintang/bullet (rahasia)</td></tr>
+            <tr><td>22</td><td>Input Submit</td><td class="tag-col">type="submit"</td><td>Tombol untuk mengirim data formulir ke server</td></tr>
+            <tr><td>23</td><td>Input Reset</td><td class="tag-col">type="reset"</td><td>Tombol untuk membersihkan semua input dalam formulir</td></tr>
+            <tr><td>24</td><td>Input Checkbox</td><td class="tag-col">type="checkbox"</td><td>Kotak centang, memungkinkan memilih lebih dari satu opsi</td></tr>
+            <tr><td>25</td><td>Input Radio</td><td class="tag-col">type="radio"</td><td>Tombol pilihan bulat, hanya satu opsi yang dapat dipilih dalam satu grup</td></tr>
+            <tr><td>26</td><td>Atribut name</td><td class="tag-col">name</td><td>Menentukan nama variabel data yang akan dikirim ke server saat form disubmit</td></tr>
+            <tr><td>27</td><td>Fieldset</td><td class="tag-col">&lt;fieldset&gt;</td><td>Mengelompokkan beberapa elemen dalam formulir ke dalam satu kotak grup</td></tr>
+            <tr><td>28</td><td>Legend</td><td class="tag-col">&lt;legend&gt;</td><td>Memberi judul pada grup fieldset, ditempatkan setelah &lt;fieldset&gt;</td></tr>
+
+            <!-- Pre, serta gabungan (29-40) -->
+            <tr><td>29</td><td>Preformatted Text</td><td class="tag-col">&lt;pre&gt;</td><td>Menampilkan teks dengan mempertahankan spasi, enter, dan format aslinya</td></tr>
+            <tr><td>30</td><td>Preformatted Text</td><td class="tag-col">&lt;pre&gt;</td><td>Cocok untuk menampilkan puisi, kode program, atau teks dengan banyak spasi</td></tr>
+            <tr><td>31</td><td>Perbedaan Tag</td><td class="tag-col">&lt;br&gt; vs &lt;p&gt;</td><td>&lt;br&gt; hanya memberi baris baru tanpa spasi; &lt;p&gt; membuat paragraf dengan jarak spasi</td></tr>
+            <tr><td>32</td><td>Sifat Tag</td><td class="tag-col">Self-closing tag</td><td>&lt;br&gt; dan &lt;hr&gt; adalah tag yang tidak berpasangan (self-closing)</td></tr>
+            <tr><td>33</td><td>Heading</td><td class="tag-col">&lt;h3&gt;</td><td>Penulisan heading level 3 yang benar: &lt;h3&gt;Teks&lt;/h3&gt;</td></tr>
+            <tr><td>34</td><td>Tabel &amp; Atribut</td><td class="tag-col">colspan</td><td>Atribut colspan digunakan untuk menggabungkan dua kolom atau lebih ke samping</td></tr>
+            <tr><td>35</td><td>Form &amp; Fieldset</td><td class="tag-col">&lt;fieldset&gt; &amp; &lt;legend&gt;</td><td>Kombinasi fieldset dan legend untuk mengelompokkan form dengan judul grup</td></tr>
+            <tr><td>36</td><td>Struktur Tabel</td><td class="tag-col">Tag dasar tabel</td><td>Tag dasar tabel: &lt;table&gt;, &lt;tr&gt;, &lt;td&gt;, &lt;th&gt; (tanpa &lt;thead&gt;)</td></tr>
+            <tr><td>37</td><td>Kombinasi Tag</td><td class="tag-col">List dalam Tabel/Form</td><td>&lt;ul&gt; dan &lt;ol&gt; dapat digunakan di dalam tabel maupun formulir</td></tr>
+            <tr><td>38</td><td>Atribut colspan</td><td class="tag-col">colspan="3"</td><td>colspan="3" artinya menggabungkan 3 kolom menjadi satu sel</td></tr>
+            <tr><td>39</td><td>Atribut rowspan</td><td class="tag-col">rowspan="2"</td><td>rowspan="2" artinya sel akan melebar ke bawah mencakup 2 baris</td></tr>
+            <tr><td>40</td><td>Struktur Tabel</td><td class="tag-col">&lt;tr&gt; dan &lt;td&gt;</td><td>Setiap baris dimulai dengan &lt;tr&gt;, di dalamnya berisi &lt;td&gt; untuk setiap sel data</td></tr>
+        </tbody>
+    </table>
+
+    <h3>📌 Rincian Kompetensi &amp; Konsep yang Diuji</h3>
+    <table>
+        <thead><tr><th>Tag / Atribut / Konsep</th><th>Jumlah Soal</th><th>Nomor Soal</th><th>Contoh Penerapan</th></tr></thead>
+        <tbody>
+            <tr><td class="tag-col">&lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;</td><td>4</td><td>1, 2, 3, 33</td><td>Membuat paragraf, judul website, heading artikel</td></tr>
+            <tr><td class="tag-col">&lt;br&gt;, &lt;hr&gt;</td><td>3</td><td>4, 5, 31, 32</td><td>Ganti baris pada puisi, garis pemisah konten</td></tr>
+            <tr><td class="tag-col">&lt;tr&gt;, &lt;td&gt;, &lt;th&gt;</td><td>4</td><td>6, 7, 8, 40</td><td>Membuat tabel jadwal, nilai, struktur data</td></tr>
+            <tr><td class="tag-col">colspan, rowspan</td><td>6</td><td>9, 10, 11, 12, 34, 38, 39</td><td>Menggabungkan sel pada tabel rapor, jadwal pelajaran</td></tr>
+            <tr><td class="tag-col">&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td><td>5</td><td>13, 14, 15, 16, 17, 37</td><td>Membuat daftar menu, langkah-langkah, daftar belanja</td></tr>
+            <tr><td class="tag-col">&lt;form&gt;, &lt;input&gt; (text, password, submit, reset, checkbox, radio)</td><td>9</td><td>18, 19, 20, 21, 22, 23, 24, 25, 26</td><td>Form pendaftaran, login, angket, kuesioner</td></tr>
+            <tr><td class="tag-col">&lt;fieldset&gt;, &lt;legend&gt;</td><td>3</td><td>27, 28, 35</td><td>Mengelompokkan data diri, alamat, pilihan dalam form</td></tr>
+            <tr><td class="tag-col">&lt;pre&gt;</td><td>2</td><td>29, 30</td><td>Menampilkan kode program, puisi, teks format asli</td></tr>
+        </tbody>
+    </table>
+
+    <div style="overflow-x: auto; margin-top: 1rem;">
+        <h3>🎯 Indikator Pencapaian &amp; Distribusi Soal Berdasarkan Topik</h3>
+        <table>
+            <thead><tr><th>Topik Besar</th><th>Sub Materi</th><th>Nomor Soal</th><th>Total Soal</th></tr></thead>
+            <tbody>
+                <tr><td>📝 Teks &amp; Pemformatan</td><td>&lt;p&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;br&gt;, &lt;hr&gt;</td><td>1, 2, 3, 4, 5, 31, 32, 33</td><td>8 Soal</td></tr>
+                <tr><td>📊 Tabel HTML</td><td>&lt;tr&gt;, &lt;td&gt;, &lt;th&gt;, colspan, rowspan</td><td>6, 7, 8, 9, 10, 11, 12, 34, 36, 38, 39, 40</td><td>12 Soal</td></tr>
+                <tr><td>📋 List HTML</td><td>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td><td>13, 14, 15, 16, 17, 37</td><td>6 Soal</td></tr>
+                <tr><td>📝 Form &amp; Input</td><td>&lt;form&gt;, &lt;input&gt; (text, password, submit, reset, checkbox, radio, name)</td><td>18, 19, 20, 21, 22, 23, 24, 25, 26</td><td>9 Soal</td></tr>
+                <tr><td>🧩 Group Form</td><td>&lt;fieldset&gt;, &lt;legend&gt;</td><td>27, 28, 35</td><td>3 Soal</td></tr>
+                <tr><td>📄 Preformatted</td><td>&lt;pre&gt;</td><td>29, 30</td><td>2 Soal</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-note">
+        <strong>📌 Keterangan Soal &amp; Strategi Penggunaan Kisi-Kisi:</strong><br>
+        ✅ Semua soal telah memenuhi cakupan tag/atribut HTML yang diujikan:<br>
+        <strong>heading (&lt;h1&gt;-&lt;h6&gt;), paragraf (&lt;p&gt;), line break (&lt;br&gt;), garis horizontal (&lt;hr&gt;), tabel (&lt;tr&gt;, &lt;td&gt;, &lt;th&gt;), colspan, rowspan, list terurut (&lt;ol&gt;) &amp; tidak terurut (&lt;ul&gt;) beserta &lt;li&gt;, form (&lt;form&gt;), input (text, password, submit, reset, checkbox, radio, name), fieldset, legend, pre.</strong><br>
+        ✅ Soal dikemas dalam bentuk kontekstual mencakup pembuatan halaman profil sekolah, form pendaftaran santri, tabel nilai ujian, daftar ekstrakurikuler, tampilan puisi, dan lain-lain.<br>
+        ✅ Kisi ini dapat digunakan guru untuk mengecek kesesuaian materi dengan kisi, sekaligus bahan review siswa sebelum ujian teori / praktik HTML dasar.
+    </div>
+    <div style="margin-top: 1.8rem; text-align: right; font-size: 0.75rem; color: #537a46;">
+        MA Assalafiyyah Mlangi | Pemrograman Web Kelas XI | T.P. 2025/2026
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisi-Kisi Klik Link - Sederhana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        /* Grid kisi-kisi */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Kartu item */
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        /* Area gambar */
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        /* Warna berbeda untuk contoh */
+        .card:nth-child(1) .card-img { background: #e74c3c; }
+        .card:nth-child(2) .card-img { background: #2ecc71; }
+        .card:nth-child(3) .card-img { background: #f39c12; }
+        .card:nth-child(4) .card-img { background: #9b59b6; }
+        .card:nth-child(5) .card-img { background: #1abc9c; }
+        .card:nth-child(6) .card-img { background: #e67e22; }
+
+        /* Konten teks */
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .link-text {
+            color: #3498db;
+            font-size: 14px;
+            word-break: break-all;
+        }
+
+        /* Efek klik */
+        .card:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📌 Kisi-Kisi Informatika </h1>
+        <div class="grid" id="gridContainer">
+            <!-- Item akan diisi dengan JavaScript, atau bisa juga ditulis manual -->
+        </div>
+    </div>
+
+    <script>
+        // Data item: gambar (icon/teks), judul, deskripsi, dan link tujuan
+        const items = [
+            {
+                icon: "📘",
+                title: "Kisi-Kisi MTs INF ",
+                description: "Kelas 7 | Microsoft Word",
+                link: "kisi kisi vii.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi MTs INF",
+                description: "Kelas 8 | Pemrograman Excel",
+                link: "kisi kisi viii.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi MTs INF",
+                description: "Kelas 9 | Proyek Lintas Bidang",
+                link: "kisi kisi ix.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi MA INF ",
+                description: "Kelas 10 | Microsoft Excel",
+                link: "kisi kisi.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi MA INF",
+                description: "Kelas 11 | Pemrograman Web",
+                link: "kisi kisi xi.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi MA INF",
+                description: "Kelas 12 | Algoritma dan Pemrograman",
+                link: "kisi kisi xii.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi SMK PPLG",
+                description: "Kelas 10 | Analisis Perancangan Sistem",
+                link: "smk x.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi SMK PPLG",
+                description: "Kelas 11 | Desain Antarmuka UI/UX ",
+                link: "smk xi.html",
+                target: "_blank"
+            },
+            {
+                icon: "📘",
+                title: "Kisi-Kisi SMK PPLG",
+                description: "Kelas 12 | Manajemen Proyek Perangkat Lunak",
+                link: "smk xii.html",
+                target: "_blank"
+            },
+
+        ];
+
+        const grid = document.getElementById('gridContainer');
+
+        // Looping untuk membuat kartu
+        items.forEach(item => {
+            // Buat elemen card
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            // Area gambar (icon besar)
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'card-img';
+            imgDiv.textContent = item.icon;
+            
+            // Konten
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'card-content';
+            
+            const titleElem = document.createElement('div');
+            titleElem.className = 'card-title';
+            titleElem.textContent = item.title;
+            
+            const descElem = document.createElement('div');
+            descElem.className = 'card-desc';
+            descElem.textContent = item.description;
+            
+            const linkElem = document.createElement('div');
+            linkElem.className = 'link-text';
+            linkElem.textContent = item.link;
+            
+            contentDiv.appendChild(titleElem);
+            contentDiv.appendChild(descElem);
+            contentDiv.appendChild(linkElem);
+            
+            card.appendChild(imgDiv);
+            card.appendChild(contentDiv);
+            
+            // Event klik - buka link
+            card.addEventListener('click', () => {
+                window.open(item.link, item.target);
+            });
+            
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

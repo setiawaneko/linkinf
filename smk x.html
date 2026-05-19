@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisi-Kisi Soal: Analisis Perancangan Sistem - SMK PPLG Kelas 10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            padding: 30px 20px;
+            color: #1e2a3e;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 20px 30px 40px 30px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            color: #0f3b5c;
+            border-left: 6px solid #2c7da0;
+            padding-left: 20px;
+            margin: 20px 0 10px 0;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #2c7da0;
+            font-weight: 500;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 12px;
+        }
+
+        .info-card {
+            background: #f0f9ff;
+            border-radius: 20px;
+            padding: 16px 24px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #bcd9e6;
+        }
+
+        .badge {
+            background: #1e5f7a;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .kisi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 24px;
+        }
+
+        .kisi-item {
+            background: white;
+            border-radius: 20px;
+            padding: 12px 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+            transition: all 0.2s;
+        }
+
+        .kisi-item strong {
+            color: #1e5f7a;
+            display: inline-block;
+            width: 65px;
+        }
+
+        .soal-container {
+            margin-top: 30px;
+        }
+
+        .soal-card {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e0edf2;
+            transition: 0.1s;
+            overflow: hidden;
+        }
+
+        .soal-header {
+            background: #f9fbfd;
+            padding: 14px 24px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-bottom: 1px solid #e2edf2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .soal-num {
+            background: #2c7da0;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .soal-teks {
+            padding: 18px 24px 10px 24px;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #0c2b3b;
+        }
+
+        .options {
+            padding: 6px 24px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 0.95rem;
+            padding: 5px 8px;
+            border-radius: 14px;
+            background: #fefefe;
+        }
+
+        .option-letter {
+            font-weight: 800;
+            width: 28px;
+            color: #2c7da0;
+        }
+
+        .jawaban {
+            background: #eef5e8;
+            margin: 5px 24px 20px 24px;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border-left: 5px solid #2b8c5e;
+            color: #1f543f;
+            font-weight: 500;
+        }
+
+        .jawaban span {
+            font-weight: 800;
+            color: #1a6e4a;
+        }
+
+        .kunci-wrapper {
+            margin-top: 45px;
+            text-align: center;
+            background: #eef2fa;
+            border-radius: 28px;
+            padding: 20px;
+        }
+
+        .btn-toggle {
+            background: #1e5f7a;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-toggle:hover {
+            background: #0f4057;
+        }
+
+        .kunci-jawaban {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: left;
+            columns: 2;
+            column-gap: 35px;
+        }
+
+        .kunci-jawaban.show {
+            display: block;
+        }
+
+        .kunci-list {
+            list-style: none;
+        }
+        .kunci-list li {
+            padding: 5px 0;
+            font-family: monospace;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5f7f90;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 15px;
+            }
+            .kunci-jawaban {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📐 Analisis & Perancangan Sistem</h1>
+    <div class="subhead">Kisi-Kisi Soal | Kelas 10 SMK PPLG | 40 Soal Pilihan Ganda</div>
+
+    <div class="info-card">
+        <span>📌 Kompetensi Dasar: Menganalisis dan merancang sistem informasi berbasis objek & prosedural</span>
+        <span class="badge">40 Soal + Kunci Jawaban</span>
+    </div>
+
+    <!-- Kisi-Kisi Ringkas Materi -->
+    <div style="margin: 10px 0 0 0;">
+        <h3 style="color:#0f3b5c;">📖 Topik Yang Diujikan</h3>
+        <div class="kisi-grid">
+            <div class="kisi-item"><strong>🔹 01-05:</strong> Konsep dasar sistem & informasi</div>
+            <div class="kisi-item"><strong>🔹 06-10:</strong> Siklus hidup pengembangan sistem (SDLC)</div>
+            <div class="kisi-item"><strong>🔹 11-15:</strong> Metode waterfall & prototipe</div>
+            <div class="kisi-item"><strong>🔹 16-20:</strong> Analisis kebutuhan & PIECES framework</div>
+            <div class="kisi-item"><strong>🔹 21-25:</strong> Perancangan model (DFD, ERD, Flowchart)</div>
+            <div class="kisi-item"><strong>🔹 26-30:</strong> Unified Modeling Language (UML) dasar</div>
+            <div class="kisi-item"><strong>🔹 31-35:</strong> Perancangan basis data & normalisasi</div>
+            <div class="kisi-item"><strong>🔹 36-40:</strong> Implementasi, testing & dokumentasi sistem</div>
+        </div>
+    </div>
+
+    <div class="soal-container">
+        <h3 style="margin-bottom: 20px;">📋 Daftar Soal Analisis Perancangan Sistem</h3>
+        <!-- Soal 1-40 akan di generate oleh javascript agar mudah maintenance -->
+        <div id="soal-list"></div>
+    </div>
+
+    <div class="kunci-wrapper">
+        <button class="btn-toggle" id="toggleKunciBtn">🔓 Tampilkan Kunci Jawaban</button>
+        <div id="kunciArea" class="kunci-jawaban">
+            <h4 style="margin-bottom: 15px;">✅ Kunci Jawaban (40 Soal)</h4>
+            <ul class="kunci-list" id="kunciList"></ul>
+        </div>
+    </div>
+    <footer>Materi sesuai kurikulum SMK PPLG - Analisis Perancangan Sistem | 40 butir soal pilihan ganda</footer>
+</div>
+
+<script>
+    // Data soal : 40 butir, pilihan A-D, dan kunci (huruf kapital)
+    const questions = [
+        { text: "Suatu kumpulan elemen yang saling berinteraksi untuk mencapai tujuan tertentu disebut ...", options: ["Data", "Informasi", "Sistem", "Program"], answer: "C" },
+        { text: "Data yang telah diolah menjadi bentuk yang lebih berguna dan bermakna bagi penerimanya dinamakan ...", options: ["Sistem", "Informasi", "Basis data", "Prosedur"], answer: "B" },
+        { text: "Berikut ini yang termasuk karakteristik sistem adalah ...", options: ["Komponen", "Batasan", "Lingkungan luar", "Semua benar"], answer: "D" },
+        { text: "Tahap awal dalam siklus hidup pengembangan sistem (SDLC) adalah ...", options: ["Perancangan", "Implementasi", "Perencanaan / Identifikasi", "Pemeliharaan"], answer: "C" },
+        { text: "Model SDLC yang bersifat sekuensial dan sering disebut waterfall adalah ...", options: ["Model air terjun", "Model spiral", "Model prototipe", "Model RAD"], answer: "A" },
+        { text: "Fase dimana sistem mulai dikodekan berdasarkan desain yang sudah dibuat dinamakan ...", options: ["Analisis", "Perancangan", "Implementasi", "Pengujian"], answer: "C" },
+        { text: "Prototipe sistem dibuat pada tahap ... dalam model prototyping.", options: ["Sebelum analisis", "Setelah pengujian", "Pada awal pengembangan untuk menggali kebutuhan", "Sesudah implementasi"], answer: "C" },
+        { text: "Metode pengembangan sistem yang menekankan pada pembuatan versi awal (prototype) untuk mendapatkan umpan balik pengguna disebut ...", options: ["Waterfall", "Prototyping", "Iteratif", "Agile"], answer: "B" },
+        { text: "Berikut yang bukan termasuk keuntungan model Waterfall adalah ...", options: ["Struktur jelas", "Dokumentasi lengkap", "Fleksibel terhadap perubahan di tengah jalan", "Cocok untuk proyek kecil dengan requirement stabil"], answer: "C" },
+        { text: "Kepanjangan dari SDLC dalam rekayasa perangkat lunak adalah ...", options: ["System Development Life Cycle", "Software Design Life Cycle", "System Design Life Cycle", "Software Development Life Cycle"], answer: "A" },
+        { text: "Kerangka PIECES digunakan untuk ...", options: ["Menguji program", "Mengidentifikasi permasalahan sistem", "Membuat flowchart", "Merancang database"], answer: "B" },
+        { text: "Komponen PIECES yang berkaitan dengan keamanan dan pengendalian data adalah ...", options: ["Performance", "Information", "Economy", "Security"], answer: "D" },
+        { text: "Pada analisis kebutuhan, wawancara dan kuesioner termasuk teknik ...", options: ["Pengumpulan data", "Pengujian sistem", "Perancangan antar muka", "Dokumentasi"], answer: "A" },
+        { text: "Bagan alir dokumen (Flowchart) digunakan untuk menggambarkan ...", options: ["Alur program", "Alur kerja sistem dengan dokumen", "Struktur class", "Relasi tabel"], answer: "B" },
+        { text: "Simbol  (persegi panjang dengan sisi bawah bergelombang) dalam flowchart menunjukkan ...", options: ["Proses", "Terminal", "Dokumen", "Keputusan"], answer: "C" },
+        { text: "DFD (Data Flow Diagram) level 0 disebut juga ...", options: ["Diagram konteks", "Diagram rinci", "Diagram entitas", "Diagram relasi"], answer: "A" },
+        { text: "Pada DFD, simbol lingkaran atau lingkaran ganda menunjukkan ...", options: ["Entitas luar", "Proses", "Aliran data", "Simpanan data"], answer: "B" },
+        { text: "ERD (Entity Relationship Diagram) digunakan untuk ...", options: ["Pemodelan data", "Pemodelan proses", "Pemodelan alur", "Pemodelan antarmuka"], answer: "A" },
+        { text: "Dalam ERD, relasi one-to-many antara dua entitas digambarkan dengan ...", options: ["Garis lurus", "Garis bercabang (crow's foot)", "Garis putus-putus", "Dua garis sejajar"], answer: "B" },
+        { text: "Kardinalitas dalam ERD menjelaskan ...", options: ["Jumlah maksimum relasi", "Tingkat hubungan antar entitas", "Kunci utama tabel", "Tipe data atribut"], answer: "B" },
+        { text: "Notasi UML (Unified Modeling Language) yang digunakan untuk menggambarkan aktifitas sistem dalam bentuk alur kerja disebut ...", options: ["Use Case Diagram", "Activity Diagram", "Sequence Diagram", "Class Diagram"], answer: "B" },
+        { text: "Diagram yang menunjukkan interaksi antar objek berdasarkan urutan waktu adalah ...", options: ["Activity Diagram", "Class Diagram", "Sequence Diagram", "Deployment Diagram"], answer: "C" },
+        { text: "Simbol aktor pada use case diagram digambarkan sebagai ...", options: "👤  (stick figure)", "Ellipse", "Persegi panjang", "Kotak dengan garis putus"], answer: "A" },
+        { text: "Relasi <<extend>> pada use case menunjukkan bahwa ...", options: ["Use case wajib dijalankan", "Use case opsional memperluas fungsi", "Use case mewarisi fungsi lain", "Use case mengakses database"], answer: "B" },
+        { text: "Class Diagram menggambarkan ...", options: ["Struktur statis kelas dalam sistem", "Alur pesan antar objek", "Skenario use case", "Transisi keadaan"], answer: "A" },
+        { text: "Atribut dengan visibility private dalam class diagram dilambangkan simbol ...", options: ["+", "-", "#", "~"], answer: "B" },
+        { text: "Proses menormalisasi basis data bertujuan untuk ...", options: ["Mempercepat query", "Menghindari redundansi dan anomali", "Menggandakan data", "Membuat struktur kompleks"], answer: "B" },
+        { text: "Bentuk normal yang mengharuskan setiap atribut bernilai atomic (tidak multivalue) adalah ...", options: ["1NF", "2NF", "3NF", "BCNF"], answer: "A" },
+        { text: "Kunci utama (primary key) dalam tabel memiliki sifat ...", options: ["Boleh null dan unik", "Tidak boleh null dan unik", "Boleh duplicate", "Tidak perlu unik"], answer: "B" },
+        { text: "Foreign key adalah ...", options: ["Kunci yang menjadi primary key di tabel lain", "Kunci unik untuk setiap record", "Kunci yang selalu auto increment", "Kunci utama gabungan"], answer: "A" },
+        { text: "Langkah pertama dalam merancang basis data relasional adalah ...", options: ["Menentukan primary key", "Membuat tabel", "Menganalisis kebutuhan & entitas", "Normalisasi"], answer: "C" },
+        { text: "Saat pengujian sistem, pengujian yang dilakukan oleh user akhir untuk memastikan sistem sesuai kebutuhan disebut ...", options: ["Unit testing", "Integration testing", "Acceptance testing", "Regression testing"], answer: "C" },
+        { text: "Black-box testing berfokus pada ...", options: ["Struktur kode internal", "Fungsi input-output tanpa melihat kode", "Optimasi algoritma", "Keamanan source code"], answer: "B" },
+        { text: "Dokumen yang berisi petunjuk penggunaan sistem untuk user disebut ...", options: ["Technical manual", "User manual", "System specification", "Source code documentation"], answer: "B" },
+        { text: "Tahap pemeliharaan sistem (maintenance) dilakukan setelah sistem ...", options: ["Diimplementasikan", "Dianalisis", "Dirancang", "Dijual"], answer: "A" },
+        { text: "Berikut yang termasuk tools untuk membuat Diagram UML adalah ...", options: ["Microsoft Word", "Draw.io / StarUML", "Excel", "Notepad"], answer: "B" },
+        { text: "Kepanjangan dari UML adalah ...", options: ["Unified Modeling Language", "Universal Modeling Language", "Unified Model Language", "Unify Modeling Logic"], answer: "A" },
+        { text: "Salah satu prinsip perancangan sistem yang baik adalah modularitas, artinya ...", options: ["Sistem dibagi menjadi modul-modul kecil", "Sistem hanya terdiri satu modul", "Tidak perlu dokumentasi", "Modul tidak boleh berkomunikasi"], answer: "A" },
+        { text: "Analis sistem bertanggung jawab untuk ...", options: ["Menulis kode program", "Menjembatani kebutuhan user dengan tim teknis", "Mengoperasikan server", "Mendesain grafis"], answer: "B" },
+        { text: "Suatu dokumen yang berisi hasil analisis, rancangan, dan jadwal proyek sistem disebut ...", options: ["Proposal proyek", "Software Requirement Specification (SRS)", "Source code", "User guide"], answer: "B" }
+    ];
+
+    // Validasi: pastikan 40 soal
+    console.assert(questions.length === 40, "Harus 40 soal, sekarang: " + questions.length);
+
+    function renderSoal() {
+        const container = document.getElementById("soal-list");
+        let html = '';
+        for (let i = 0; i < questions.length; i++) {
+            const q = questions[i];
+            const nomor = i+1;
+            html += `
+                <div class="soal-card">
+                    <div class="soal-header">
+                        <span class="soal-num">Soal ${nomor}</span>
+                        <span style="font-weight:normal; font-size:0.8rem;">Pilihan Ganda</span>
+                    </div>
+                    <div class="soal-teks">${nomor}. ${q.text}</div>
+                    <div class="options">
+                        ${q.options.map((opt, idx) => {
+                            const letter = String.fromCharCode(65+idx);
+                            return `<div class="option"><span class="option-letter">${letter}.</span> ${opt}</div>`;
+                        }).join('')}
+                    </div>
+                    <div class="jawaban" style="background:#f9f3e0; border-left-color:#bf8f00;">
+                        <span>🔎 Klik 'Tampilkan Kunci' untuk melihat jawaban</span>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    function renderKunci() {
+        const kunciList = document.getElementById("kunciList");
+        let items = '';
+        for (let i = 0; i < questions.length; i++) {
+            const jawaban = questions[i].answer;
+            items += `<li><strong>${i+1}.</strong> ${jawaban}</li>`;
+        }
+        kunciList.innerHTML = items;
+    }
+
+    // Tambahkan toggle untuk menampilkan kunci jawaban di masing-masing soal (opsional juga di tombol besar)
+    function attachJawabanToggle() {
+        // kita akan modifikasi ketika tombol global di klik, semua jawaban terlihat
+        const toggleBtn = document.getElementById("toggleKunciBtn");
+        const kunciAreaDiv = document.getElementById("kunciArea");
+        let jawabanShown = false;
+
+        // juga collect semua elemen .jawaban di setiap soal, ubah jadi tampilkan text jawaban
+        const allJawabanDivs = document.querySelectorAll('.soal-card .jawaban');
+        
+        function showAnswersOnCards() {
+            for (let i = 0; i < questions.length; i++) {
+                const jawabanBenar = questions[i].answer;
+                // mapping huruf ke teks pilihan
+                const optMap = {
+                    'A': questions[i].options[0] || '',
+                    'B': questions[i].options[1] || '',
+                    'C': questions[i].options[2] || '',
+                    'D': questions[i].options[3] || ''
+                };
+                const jawabanText = optMap[jawabanBenar] ? `${jawabanBenar}. ${optMap[jawabanBenar]}` : `${jawabanBenar}`;
+                if (allJawabanDivs[i]) {
+                    allJawabanDivs[i].innerHTML = `<span>✅ Jawaban: ${jawabanBenar}. ${jawabanText}</span>`;
+                    allJawabanDivs[i].style.background = "#e0f2e9";
+                    allJawabanDivs[i].style.borderLeftColor = "#2b8c5e";
+                }
+            }
+        }
+
+        function hideAnswersFromCards() {
+            for (let i = 0; i < allJawabanDivs.length; i++) {
+                if (allJawabanDivs[i]) {
+                    allJawabanDivs[i].innerHTML = `<span>🔎 Klik 'Tampilkan Kunci' untuk melihat jawaban</span>`;
+                    allJawabanDivs[i].style.background = "#f9f3e0";
+                    allJawabanDivs[i].style.borderLeftColor = "#bf8f00";
+                }
+            }
+        }
+
+        toggleBtn.addEventListener("click", () => {
+            if (!jawabanShown) {
+                showAnswersOnCards();
+                kunciAreaDiv.classList.add("show");
+                toggleBtn.textContent = "🙈 Sembunyikan Kunci Jawaban";
+                jawabanShown = true;
+            } else {
+                hideAnswersFromCards();
+                kunciAreaDiv.classList.remove("show");
+                toggleBtn.textContent = "🔓 Tampilkan Kunci Jawaban";
+                jawabanShown = false;
+            }
+        });
+    }
+
+    function init() {
+        renderSoal();
+        renderKunci();
+        attachJawabanToggle();
+        // Sembunyikan area kunci awal (belum tampil)
+        document.getElementById("kunciArea").classList.remove("show");
+        // Pastikan semua jawaban card adalah placeholder
+        // sudah di handle di render, lalu tombol mengubah
+    }
+
+    init();
+</script>
+</body>
+</html>

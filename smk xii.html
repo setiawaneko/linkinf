@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisi-Kisi Soal: Manajemen Proyek Perangkat Lunak - SMK PPLG Kelas XII</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f0f4f8 0%, #e9eef4 100%);
+            padding: 36px 24px;
+            color: #0a2b3c;
+        }
+
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            padding: 28px 36px 48px 36px;
+            transition: all 0.2s;
+        }
+
+        /* header styling */
+        .header-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(130deg, #0B3B4F, #1C6E8F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .chip {
+            background: #eef2fa;
+            padding: 6px 18px;
+            border-radius: 60px;
+            color: #1c6e8f;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .subtitle {
+            text-align: center;
+            margin: 5px 0 20px 0;
+            color: #2b6f8f;
+            font-weight: 500;
+            border-bottom: 2px dashed #bdd4e2;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 8px;
+        }
+
+        /* info ringkasan */
+        .info-summary {
+            background: #eef5fc;
+            border-radius: 28px;
+            padding: 16px 28px;
+            margin: 20px 0 28px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #cde3ef;
+        }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            background: #f9fbfe;
+            padding: 18px 22px;
+            border-radius: 28px;
+            margin: 18px 0 20px 0;
+            border: 1px solid #e2edf5;
+        }
+        .topic-item {
+            background: white;
+            border-radius: 50px;
+            padding: 6px 14px;
+            border: 1px solid #d4e2ec;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .topic-item strong {
+            color: #19647e;
+            margin-right: 8px;
+        }
+
+        /* soal styling */
+        .soal-card {
+            background: white;
+            border-radius: 28px;
+            margin-bottom: 24px;
+            border: 1px solid #e2edf5;
+            transition: all 0.15s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        .soal-header {
+            background: #fbfdff;
+            padding: 12px 26px;
+            border-bottom: 1px solid #e9f0f6;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .soal-num {
+            background: #1a6985;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .soal-teks {
+            padding: 20px 26px 8px 26px;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 520;
+            color: #0b3b4f;
+        }
+        .options {
+            padding: 6px 26px 20px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .option {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            font-size: 0.94rem;
+            padding: 5px 6px;
+            border-radius: 12px;
+        }
+        .opt-letter {
+            font-weight: 800;
+            width: 32px;
+            color: #1a6985;
+        }
+        .answer-preview {
+            background: #fef5e8;
+            margin: 4px 26px 22px 26px;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border-left: 5px solid #f0a500;
+            color: #7a5900;
+            font-weight: 500;
+        }
+
+        /* kunci jawaban panel */
+        .kunci-panel {
+            margin-top: 50px;
+            background: #edf3f9;
+            border-radius: 32px;
+            padding: 22px 28px;
+            text-align: center;
+        }
+        .toggle-btn {
+            background: #1f6e8c;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+        .toggle-btn:hover {
+            background: #0e546e;
+            transform: scale(0.98);
+        }
+        .kunci-box {
+            display: none;
+            background: white;
+            border-radius: 28px;
+            padding: 24px 28px;
+            margin-top: 24px;
+            text-align: left;
+            columns: 2;
+            column-gap: 40px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .kunci-box.show {
+            display: block;
+        }
+        .kunci-list {
+            list-style: none;
+        }
+        .kunci-list li {
+            padding: 7px 0;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #e2eaf1;
+        }
+        footer {
+            margin-top: 42px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6f8ea0;
+        }
+        @media (max-width: 750px) {
+            .container {
+                padding: 20px;
+            }
+            .kunci-box {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-badge">
+        <h1>📊 Manajemen Proyek Perangkat Lunak</h1>
+        <div class="chip">Kelas XII SMK PPLG | 40 Soal + Kunci</div>
+    </div>
+    <div style="text-align: center;">
+        <div class="subtitle">✔️ Pengelolaan SDLC, Agile, Risiko, dan Dokumentasi Proyek</div>
+    </div>
+
+    <div class="info-summary">
+        <span>🎯 Kompetensi: <strong>Merencanakan, mengorganisasi, dan mengendalikan proyek perangkat lunak</strong></span>
+        <span>📌 Kurikulum Merdeka Fase F</span>
+    </div>
+
+    <h3 style="margin: 5px 0 8px 0; color:#145c78;">📖 Pokok Bahasan Kisi-Kisi</h3>
+    <div class="topic-grid">
+        <div class="topic-item"><strong>01-06:</strong> Konsep dasar manajemen proyek</div>
+        <div class="topic-item"><strong>07-12:</strong> SDLC & Metodologi Agile (Scrum, Kanban)</div>
+        <div class="topic-item"><strong>13-18:</strong> Perencanaan: WBS, estimasi, scheduling</div>
+        <div class="topic-item"><strong>19-24:</strong> Manajemen risiko & komunikasi</div>
+        <div class="topic-item"><strong>25-30:</strong> Tools manajemen proyek (Jira, Trello, Gantt)</div>
+        <div class="topic-item"><strong>31-35:</strong> Quality assurance & documentation</div>
+        <div class="topic-item"><strong>36-40:</strong> Evaluasi proyek & ethical issues</div>
+    </div>
+
+    <div id="soal-container"></div>
+
+    <div class="kunci-panel">
+        <button class="toggle-btn" id="showAnswersBtn">🔓 Tampilkan Semua Kunci Jawaban</button>
+        <div id="kunciArea" class="kunci-box">
+            <h4 style="margin-bottom: 15px;">✅ Daftar Kunci Jawaban (40 Soal)</h4>
+            <ul class="kunci-list" id="kunciList"></ul>
+        </div>
+    </div>
+    <footer>© Kisi-Kisi SMK PPLG | Manajemen Proyek Perangkat Lunak | 40 butir soal pilihan ganda + kunci</footer>
+</div>
+
+<script>
+    // ==================== 40 SOAL MANAJEMEN PROYEK PERANGKAT LUNAK ====================
+    const questions = [
+        { text: "Kegiatan mengatur sumber daya (waktu, biaya, tenaga) untuk mencapai tujuan proyek software disebut...", options: ["Manajemen Proyek", "Software Engineering", "Analisis sistem", "Testing"], answer: "A" },
+        { text: "Segitiga manajemen proyek (triple constraint) terdiri dari...", options: ["Ruang lingkup, waktu, biaya", "Kualitas, risiko, tim", "Dokumentasi, coding, testing", "User, sponsor, manager"], answer: "A" },
+        { text: "Dokumen yang berisi ruang lingkup, tujuan, dan jadwal proyek secara formal disebut...", options: ["Project Charter", "Software Requirement Spec", "Use Case Diagram", "Source Code"], answer: "A" },
+        { text: "Metodologi pengembangan perangkat lunak yang bersifat iteratif dan kolaboratif adalah...", options: ["Agile", "Waterfall", "V-Model", "Spiral"], answer: "A" },
+        { text: "Dalam Scrum, daftar prioritas fitur atau tugas yang akan dikerjakan disebut...", options: ["Product Backlog", "Sprint Backlog", "Burn-down chart", "Increment"], answer: "A" },
+        { text: "Jangka waktu tetap dalam Scrum untuk menyelesaikan sejumlah tugas biasanya 1-4 minggu disebut...", options: ["Sprint", "Review", "Daily Standup", "Retrospective"], answer: "A" },
+        { text: "Berikut yang termasuk kerangka kerja Agile selain Scrum adalah...", options: ["Kanban", "RAD", "Waterfall", "Prototyping"], answer: "A" },
+        { text: "Metode Kanban berfokus pada...", options: ["Visualisasi alur kerja dan limitasi WIP (Work in Progress)", "Sprint timeboxing", "Dokumentasi ketat", "Hierarki manajer"], answer: "A" },
+        { text: "Work Breakdown Structure (WBS) berfungsi untuk...", options: ["Memecah proyek menjadi komponen kecil terstruktur", "Menggambar interface", "Menulis kode program", "Menguji sistem"], answer: "A" },
+        { text: "Gantt Chart digunakan untuk...", options: ["Menjadwalkan dan memantau progress tugas berdasarkan waktu", "Mendesain database", "Menganalisis risiko", "Membangun prototype"], answer: "A" },
+        { text: "Critical Path Method (CPM) berguna untuk...", options: ["Menentukan jalur tugas terpanjang yang mempengaruhi durasi proyek", "Membuat animasi UI", "Menghitung biaya server", "Mengatur HR"], answer: "A" },
+        { text: "Salah satu teknik estimasi proyek yang menggunakan data historis dari proyek sebelumnya disebut...", options: ["Analogous Estimating", "Delphi Technique", "Bottom-up", "PERT"], answer: "A" },
+        { text: "Risiko proyek yang berkaitan dengan ketidakpastian teknologi baru termasuk dalam kategori...", options: ["Risiko teknis", "Risiko finansial", "Risiko legal", "Risiko operasional"], answer: "A" },
+        { text: "Matriks mitigasi risiko biasanya memuat nilai...", options: ["Probabilitas dan Dampak", "Biaya dan waktu", "Kualitas dan kepuasan", "Scope dan resources"], answer: "A" },
+        { text: "Dokumen yang merekam issue, keputusan, dan pembelajaran selama proyek berjalan disebut...", options: ["Lessons Learned", "User Manual", "Code Review", "Installation Guide"], answer: "A" },
+        { text: "Alat manajemen proyek yang populer untuk tim Agile adalah...", options: ["Jira", "Photoshop", "VS Code", "GitHub saja"], answer: "A" },
+        { text: "Salah satu metrik untuk mengukur kecepatan tim Scrum dalam satu sprint disebut...", options: ["Velocity", "Burn-up", "Story point", "Lead time"], answer: "A" },
+        { text: "Stakeholder primer dalam proyek perangkat lunak adalah...", options: ["Sponsor & pengguna akhir", "Kompetitor", "Media massa", "Pemerintah daerah"], answer: "A" },
+        { text: "Tahapan ‘Sprint Review’ dalam Scrum bertujuan untuk...", options: ["Menunjukkan hasil sprint ke stakeholder", "Mengevaluasi kinerja tim", "Memperbaiki bug", "Memprioritaskan backlog"], answer: "A" },
+        { text: "Yang termasuk output dari proses perencanaan proyek adalah...", options: ["Project Management Plan", "Source code", "Executable file", "Test case"], answer: "A" },
+        { text: "Teknik penganggaran biaya proyek yang menghitung biaya per aktivitas dari bawah ke atas dinamakan...", options: ["Bottom-up estimating", "Top-down", "Parametric", "Three-point"], answer: "A" },
+        { text: "PERT (Program Evaluation Review Technique) menggunakan estimasi...", options: ["Optimistic, pessimistic, most likely", "Rata-rata sederhana", "Harga tertinggi", "Biaya tetap"], answer: "A" },
+        { text: "Change request dalam proyek software biasanya dikelola melalui proses...", options: ["Manajemen perubahan terintegrasi", "Reject semua perubahan", "Langsung coding", "Tidak perlu dokumentasi"], answer: "A" },
+        { text: "Konflik antar anggota tim yang paling efektif diselesaikan dengan pendekatan...", options: ["Kolaboratif mencari solusi win-win", "Otoriter", "Menghindari masalah", "Kompetisi"], answer: "A" },
+        { text: "Salah satu indikator keberhasilan proyek software adalah...", options: ["Sesuai jadwal, biaya, dan memenuhi kebutuhan pengguna", "Fitur sebanyak mungkin", "Kode terpanjang", "Tidak ada testing"], answer: "A" },
+        { text: "Fungsi manajer proyek dalam komunikasi dengan stakeholder adalah...", options: ["Menjembatani informasi dan ekspektasi", "Mengerjakan coding sendiri", "Mengabaikan feedback", "Mengganti tim setiap minggu"], answer: "A" },
+        { text: "Dokumen yang berisi jadwal, tugas, dan milestone proyek biasanya disebut...", options: ["Project Schedule", "Design Mockup", "ERD", "Usecase narrative"], answer: "A" },
+        { text: "Metrik EVM (Earned Value Management) membandingkan...", options: ["Nilai pekerjaan aktual vs rencana", "Jumlah baris kode", "Kecepatan internet", "Jumlah user"], answer: "A" },
+        { text: "Rapat harian singkat dalam Scrum disebut...", options: ["Daily Scrum / Stand-up", "Sprint Planning", "Retrospective", "Grooming"], answer: "A" },
+        { text: "Salah satu tujuan manajemen konfigurasi perangkat lunak adalah...", options: ["Melacak perubahan dan versi artifact", "Mengatur gaji karyawan", "Membuat UI responsive", "Menyusun SOP"], answer: "A" },
+        { text: "Software untuk membuat diagram Gantt selain MS Project adalah...", options: ["GanttProject, ClickUp", "Figma", "Blender", "CorelDraw"], answer: "A" },
+        { text: "Risk response strategy: mengalihkan dampak risiko ke pihak ketiga (asuransi) disebut...", options: ["Transfer", "Avoid", "Mitigate", "Accept"], answer: "A" },
+        { text: "Quality Assurance dalam proyek berfokus pada...", options: ["Pencegahan cacat dan proses yang benar", "Menemukan bug setelah coding", "Desain grafis", "Marketing proyek"], answer: "A" },
+        { text: "Hasil dari sprint dalam Scrum adalah produk yang siap...", options: ["Potentially shippable increment", "Mockup selesai", "Idea backlog", "Dokumentasi akhir"], answer: "A" },
+        { text: "KPI (Key Performance Indicator) untuk manajer proyek bisa berupa...", options: ["Schedule variance", "Jumlah kopi yang diminum", "Panjang kode", "Warna tema aplikasi"], answer: "A" },
+        { text: "Salah satu prinsip Agile manifesto: "Working software over ..."", options: ["Comprehensive documentation", "Contract negotiation", "Process & tools", "Following a plan"], answer: "A" },
+        { text: "Retrospektif dalam Agile bertujuan untuk...", options: ["Mencari cara meningkatkan proses tim", "Menambah fitur baru", "Mengurangi biaya", "Mengganti produk owner"], answer: "A" },
+        { text: "Berikut ini yang termasuk software open source untuk manajemen proyek adalah...", options: ["OpenProject, Redmine", "Jira (closed)", "Trello (freemium)", "Ms Project"], answer: "A" },
+        { text: "Dokumen yang menjelaskan arsitektur, modul, dan integrasi sistem disebut...", options: ["Software Design Document (SDD)", "User guide", "Marketing plan", "Testing summary"], answer: "A" },
+        { text: "Proses penutupan proyek biasanya meliputi...", options: ["Evaluasi, dokumentasi akhir, dan release resource", "Memulai sprint baru", "Menghapus semua data", "Mengabaikan stakeholder"], answer: "A" }
+    ];
+
+    // validasi jumlah
+    if (questions.length !== 40) console.warn("Harus 40 soal, sekarang: ", questions.length);
+
+    // Render semua soal
+    function renderAllQuestions() {
+        const container = document.getElementById("soal-container");
+        if (!container) return;
+        let html = '';
+        for (let i = 0; i < questions.length; i++) {
+            const q = questions[i];
+            const nomor = i + 1;
+            html += `
+                <div class="soal-card" data-index="${i}">
+                    <div class="soal-header">
+                        <span class="soal-num">Soal ${nomor}</span>
+                        <span style="font-size:0.7rem; background:#e7f0f5; padding:2px 12px; border-radius:40px;">Manajemen Proyek</span>
+                    </div>
+                    <div class="soal-teks">${nomor}. ${q.text}</div>
+                    <div class="options">
+                        ${q.options.map((opt, idx) => {
+                            const letter = String.fromCharCode(65+idx);
+                            return `<div class="option"><span class="opt-letter">${letter}.</span> ${opt}</div>`;
+                        }).join('')}
+                    </div>
+                    <div class="answer-preview" id="preview-${i}">
+                        🔒 Klik tombol "Tampilkan Kunci" untuk melihat jawaban
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    // Render kunci jawaban list
+    function renderKunciList() {
+        const kunciUl = document.getElementById("kunciList");
+        let items = '';
+        for (let i = 0; i < questions.length; i++) {
+            items += `<li><strong>${i+1}.</strong> ${questions[i].answer}</li>`;
+        }
+        kunciUl.innerHTML = items;
+    }
+
+    // Menampilkan kunci di setiap preview card
+    function showAnswersOnCards() {
+        for (let i = 0; i < questions.length; i++) {
+            const previewDiv = document.getElementById(`preview-${i}`);
+            if (previewDiv) {
+                const correctLetter = questions[i].answer;
+                const optIndex = "ABCD".indexOf(correctLetter);
+                const correctText = (optIndex !== -1 && questions[i].options[optIndex]) ? questions[i].options[optIndex] : "";
+                previewDiv.innerHTML = `✅ <strong>Jawaban: ${correctLetter}. ${correctText}</strong> — Penjelasan: ${getSimpleHint(questions[i].text)}`;
+                previewDiv.style.background = "#e1f3e8";
+                previewDiv.style.borderLeftColor = "#2b8c5e";
+                previewDiv.style.color = "#1b5e3f";
+            }
+        }
+    }
+
+    function hideAnswersOnCards() {
+        for (let i = 0; i < questions.length; i++) {
+            const previewDiv = document.getElementById(`preview-${i}`);
+            if (previewDiv) {
+                previewDiv.innerHTML = `🔒 Klik tombol "Tampilkan Kunci" untuk melihat jawaban`;
+                previewDiv.style.background = "#fef5e8";
+                previewDiv.style.borderLeftColor = "#f0a500";
+                previewDiv.style.color = "#7a5900";
+            }
+        }
+    }
+
+    // hint singkat untuk edukasi
+    function getSimpleHint(questionText) {
+        const lowerText = questionText.toLowerCase();
+        if (lowerText.includes("agile")) return "Metode iteratif & kolaboratif";
+        if (lowerText.includes("scrum")) return "Framework agile dengan sprint";
+        if (lowerText.includes("wbs")) return "Work Breakdown Structure";
+        if (lowerText.includes("risiko")) return "Identifikasi & mitigasi";
+        if (lowerText.includes("gantt")) return "Diagram batang jadwal";
+        if (lowerText.includes("kanban")) return "Visualisasi aliran kerja";
+        return "Berdasarkan teori manajemen proyek standar";
+    }
+
+    // inisialisasi tombol dan state
+    function initToggle() {
+        const btn = document.getElementById("showAnswersBtn");
+        const kunciArea = document.getElementById("kunciArea");
+        let showing = false;
+
+        btn.addEventListener("click", () => {
+            if (!showing) {
+                showAnswersOnCards();
+                kunciArea.classList.add("show");
+                btn.innerHTML = "🙈 Sembunyikan Kunci Jawaban";
+                showing = true;
+            } else {
+                hideAnswersOnCards();
+                kunciArea.classList.remove("show");
+                btn.innerHTML = "🔓 Tampilkan Semua Kunci Jawaban";
+                showing = false;
+            }
+        });
+    }
+
+    function init() {
+        renderAllQuestions();
+        renderKunciList();
+        initToggle();
+        // pastikan area kunci awal tersembunyi
+        document.getElementById("kunciArea").classList.remove("show");
+    }
+
+    init();
+</script>
+</body>
+</html>
